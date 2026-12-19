@@ -75,8 +75,23 @@ Python · FastAPI · SQLite FTS5 (BM25) · Gemini embeddings · Gemini Flash · 
 
 The demo library belongs to Kestrelway Logistics, a fictional company: 14 documents written for this project so every answer can be checked.
 
-## Source code
+## What's in this repository
 
-The code lives in a private repository. If you are hiring and want to see it, email me and I will walk you through the code on a call.
+The RAG engine: parsing, chunking, storage, hybrid retrieval, the cited answer pipeline and the evaluation suite.
+
+| File | What it does |
+| --- | --- |
+| `backend/app/parsers.py` | PDF, Word and Markdown into sections that keep their heading path and page number |
+| `backend/app/chunker.py` | Heading-aware chunks; tables are never split; each chunk carries a short context header |
+| `backend/app/store.py` | SQLite in one file: documents, chunks, the FTS5 BM25 index, vectors, query logs and eval runs |
+| `backend/app/retrieval.py` | Hybrid retrieval: BM25 and dense vectors fused with Reciprocal Rank Fusion, then MMR |
+| `backend/app/answer.py` | Rewrite the follow-up, retrieve, refusal gate, generate with numbered sources, check every citation |
+| `backend/app/llm.py` | Thin Gemini REST client (no SDK) that retries on rate limits, plus an offline embedder |
+| `backend/app/evals.py` | The eval suite: retrieval per mode, key facts, LLM judge for accuracy and faithfulness, refusals |
+| `evals/golden.json` | The 66 questions with reference answers |
+
+Not in this repo: the HTTP API, the React app and the document library. If you're hiring and want to see the rest, email me (the address is on my profile) and I'll walk you through the whole system on a call.
+
+The code is here to read and review, not to reuse. See [LICENSE](LICENSE).
 
 © 2026 Wasil Nadeem. All rights reserved.
