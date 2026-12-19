@@ -77,6 +77,6 @@ The demo library belongs to Kestrelway Logistics, a fictional company: 14 docume
 
 ## Source code
 
-The source code is private. This repository shows what the system does and how well it works. I'm happy to walk through the code and design in an interview.
+The code lives in a private repository. If you are hiring and want to see it, email me and I will walk you through the code on a call.
 
 © 2026 Wasil Nadeem. All rights reserved.
